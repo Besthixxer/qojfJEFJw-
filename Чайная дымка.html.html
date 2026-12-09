@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Чайная «Дымка» — вход и регистрация</title>
+<meta name="claude:search" content="Сайт чайной лавки «Дымка» с рабочей формой входа и регистрации: переключение вкладок, проверка полей на лету, индикатор надёжности пароля, восстановление пароля и личный кабинет. Синий индиго и шафрановые акценты. Похоже на страницу входа интернет-магазина чая или кофейни.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--panel:#fff;--ink:#1c2338;--muted:#5d6579;--line:#d6d9e0;--indigo:#1f2a55;--indigo-ink:#f3f1ea;--saffron:#d98f1e;--err:#b3261e;--ok:#2d7a4f;--tint:#e7ebf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111626;--panel:#1a2036;--ink:#eceef6;--muted:#a3abc2;--line:#333d5c;--indigo:#0c1124;--indigo-ink:#eceef6;--saffron:#f0b04a;--err:#ff8a80;--ok:#6fd09a;--tint:#232b47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111626;--panel:#1a2036;--ink:#eceef6;--muted:#a3abc2;--line:#333d5c;--indigo:#0c1124;--indigo-ink:#eceef6;--saffron:#f0b04a;--err:#ff8a80;--ok:#6fd09a;--tint:#232b47;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+.wrap{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+.brand{background:var(--indigo);color:var(--indigo-ink);padding:56px clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.logo{font:600 22px Spectral,serif}
+.brand h1{font:600 clamp(40px,5.4vw,72px)/1.04 Spectral,serif;margin:0 0 20px;letter-spacing:-.01em}
+.brand p{max-width:44ch;margin:0;opacity:.85}
+.steam{width:84px;height:84px;margin-bottom:28px}
+.steam path{fill:none;stroke:var(--saffron);stroke-width:3;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw 2.4s .2s ease forwards}
+.steam path:nth-child(2){animation-delay:.6s}.steam path:nth-child(3){animation-delay:1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.perks{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px}
+.perks li{padding-left:22px;position:relative;opacity:.9}
+.perks li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--saffron)}
+.side{display:flex;align-items:center;justify-content:center;padding:32px 20px}
+.card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:10px;padding:4px;margin-bottom:24px}
+.tabs button{border:0;background:none;color:var(--muted);font:700 15px Manrope,sans-serif;padding:10px;border-radius:7px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+h2{font:600 28px/1.15 Spectral,serif;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;font-size:15px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.inp{position:relative}
+input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:9px;padding:12px 14px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+input[aria-invalid="true"]{border-color:var(--err)}
+input.valid{border-color:var(--ok)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:700 13px Manrope,sans-serif;padding:8px;cursor:pointer}
+.msg{min-height:18px;font-size:13px;margin-top:5px;color:var(--err)}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px}
+.meter i{height:4px;border-radius:2px;background:var(--line)}
+.meter[data-s="1"] i:nth-child(-n+1){background:var(--err)}
+.meter[data-s="2"] i:nth-child(-n+2){background:var(--saffron)}
+.meter[data-s="3"] i:nth-child(-n+3){background:var(--saffron)}
+.meter[data-s="4"] i{background:var(--ok)}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 20px;font-size:14px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-weight:400;font-size:14px;margin:0}
+.chk input{margin-top:3px;width:17px;height:17px;accent-color:var(--indigo)}
+.link{background:none;border:0;padding:0;color:var(--indigo);font:700 14px Manrope,sans-serif;text-decoration:underline;cursor:pointer}
+:root[data-theme="dark"] .link,:root:not([data-theme="light"]) .link{color:var(--saffron)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .link{color:var(--indigo)}}
+.btn{width:100%;border:0;border-radius:9px;background:var(--saffron);color:#1c1405;font:700 16px Manrope,sans-serif;padding:14px;cursor:pointer;display:flex;justify-content:center;gap:10px;align-items:center}
+.btn[disabled]{opacity:.7;cursor:progress}
+.spin{width:16px;height:16px;border:2.5px solid #1c1405;border-right-color:transparent;border-radius:50%;animation:r .7s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.alert{border-radius:9px;padding:11px 13px;font-size:14px;margin-bottom:16px;display:none}
+.alert.show{display:block}
+.alert.bad{background:color-mix(in srgb,var(--err) 14%,transparent);color:var(--err)}
+.alert.good{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.foot{text-align:center;margin-top:18px;font-size:14px;color:var(--muted)}
+.hidden{display:none!important}
+.menu{display:grid;gap:10px;margin:20px 0}
+.menu div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.menu b{font-family:Spectral,serif;font-size:18px}
+.theme{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:20px;font:700 13px Manrope,sans-serif;padding:7px 12px;cursor:pointer;z-index:5}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.brand{padding:72px 24px 32px}.perks{display:none}.brand h1{font-size:40px}.steam{width:56px;height:56px;margin-bottom:16px}}
+@media (prefers-reduced-motion:reduce){.steam path{animation:none;stroke-dashoffset:0}.spin{animation-duration:2s}}
+</style>
+</head>
+<body>
+<button class="theme" id="theme" type="button">Тема</button>
+<div class="wrap">
+  <section class="brand">
+    <div class="logo">Чайная «Дымка»</div>
+    <div>
+      <svg class="steam" viewBox="0 0 84 84" aria-hidden="true"><path d="M26 70c-8-12 8-18 0-30s8-18 0-28"/><path d="M42 70c-8-12 8-18 0-30s8-18 0-28"/><path d="M58 70c-8-12 8-18 0-30s8-18 0-28"/></svg>
+      <h1>Чай, который ждёт вас дома</h1>
+      <p>Улун, пуэр и горные травы из небольших хозяйств. Войдите, чтобы собрать свою подписку и следить за заказами.</p>
+    </div>
+    <ul class="perks">
+      <li>Скидка 10% на первый заказ после регистрации</li>
+      <li>Подписка с доставкой раз в месяц, пауза в один клик</li>
+      <li>Закрытые дегустации в Астане</li>
+    </ul>
+  </section>
+
+  <main class="side">
+    <div class="card">
+      <div id="auth">
+        <div class="tabs" role="tablist" aria-label="Вход или регистрация">
+          <button role="tab" id="t-login" aria-selected="true" aria-controls="f-login" type="button">Вход</button>
+          <button role="tab" id="t-reg" aria-selected="false" aria-controls="f-reg" type="button">Регистрация</button>
+        </div>
+
+        <form id="f-login" role="tabpanel" aria-labelledby="t-login" novalidate>
+          <h2>С возвращением</h2>
+          <p class="sub">Введите почту и пароль от вашего аккаунта.</p>
+          <div class="alert" id="a-login" role="alert"></div>
+          <div class="field"><label for="l-email">Электронная почта</label>
+            <input id="l-email" name="email" type="email" autocomplete="username" inputmode="email" required>
+            <div class="msg" id="m-l-email"></div></div>
+          <div class="field"><label for="l-pass">Пароль</label>
+            <div class="inp"><input id="l-pass" name="password" type="password" autocomplete="current-password" required><button class="eye" type="button" data-for="l-pass" aria-label="Показать пароль">Показать</button></div>
+            <div class="msg" id="m-l-pass"></div></div>
+          <div class="row"><label class="chk"><input type="checkbox" id="remember"> Запомнить меня</label><button class="link" type="button" id="forgot">Забыли пароль?</button></div>
+          <button class="btn" type="submit"><span>Войти</span></button>
+          <p class="foot">Нет аккаунта? <button class="link" type="button" data-go="reg">Зарегистрируйтесь</button></p>
+        </form>
+
+        <form id="f-reg" role="tabpanel" aria-labelledby="t-reg" class="hidden" novalidate>
+          <h2>Создайте аккаунт</h2>
+          <p class="sub">Это займёт меньше минуты.</p>
+          <div class="alert" id="a-reg" role="alert"></div>
+          <div class="field"><label for="r-name">Имя</label>
+            <input id="r-name" type="text" autocomplete="given-name" required>
+            <div class="msg" id="m-r-name"></div></div>
+          <div class="field"><label for="r-email">Электронная почта</label>
+            <input id="r-email" type="email" autocomplete="email" inputmode="email" required>
+            <div class="msg" id="m-r-email"></div></div>
+          <div class="field"><label for="r-pass">Пароль</label>
+            <div class="inp"><input id="r-pass" type="password" autocomplete="new-password" required aria-describedby="hint-pass"><button class="eye" type="button" data-for="r-pass" aria-label="Показать пароль">Показать</button></div>
+            <div class="meter" id="meter" data-s="0"><i></i><i></i><i></i><i></i></div>
+            <div class="hint" id="hint-pass">От 8 символов, с цифрой и заглавной буквой.</div>
+            <div class="msg" id="m-r-pass"></div></div>
+          <div class="field"><label for="r-pass2">Повторите пароль</label>
+            <input id="r-pass2" type="password" autocomplete="new-password" required>
+            <div class="msg" id="m-r-pass2"></div></div>
+          <label class="chk" style="margin-bottom:4px"><input type="checkbox" id="r-terms"> Принимаю условия и политику конфиденциальности</label>
+          <div class="msg" id="m-r-terms"></div>
+          <button class="btn" type="submit" style="margin-top:8px"><span>Создать аккаунт</span></button>
+          <p class="foot">Уже есть аккаунт? <button class="link" type="button" data-go="login">Войдите</button></p>
+        </form>
+
+        <form id="f-forgot" class="hidden" novalidate>
+          <h2>Восстановление пароля</h2>
+          <p class="sub">Укажите почту. Мы отправим ссылку для нового пароля.</p>
+          <div class="alert" id="a-forgot" role="alert"></div>
+          <div class="field"><label for="p-email">Электронная почта</label>
+            <input id="p-email" type="email" autocomplete="email" required>
+            <div class="msg" id="m-p-email"></div></div>
+          <button class="btn" type="submit"><span>Отправить ссылку</span></button>
+          <p class="foot"><button class="link" type="button" data-go="login">Вернуться ко входу</button></p>
+        </form>
+      </div>
+
+      <div id="account" class="hidden">
+        <h2 id="hello">Добро пожаловать</h2>
+        <p class="sub">Вы вошли в личный кабинет.</p>
+        <div class="menu">
+          <div><span>Ближайшая доставка</span><b>15 декабря</b></div>
+          <div><span>Подписка</span><b>Улун · 100 г</b></div>
+          <div><span>Ваша скидка</span><b>10%</b></div>
+        </div>
+        <button class="btn" id="logout" type="button">Выйти</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY="dymka_users",SES="dymka_session";
+function load(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var mem={users:{},session:null};
+function users(){return load(KEY)||mem.users}
+function setUsers(u){mem.users=u;save(KEY,u)}
+async function hash(s){try{var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}catch(e){return btoa(unescape(encodeURIComponent(s)))}}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+/* views */
+var forms={login:$("f-login"),reg:$("f-reg"),forgot:$("f-forgot")};
+function show(name){
+  Object.keys(forms).forEach(function(k){forms[k].classList.toggle("hidden",k!==name)});
+  var tabs=name==="forgot"?"login":name;
+  $("t-login").setAttribute("aria-selected",tabs==="login");
+  $("t-reg").setAttribute("aria-selected",tabs==="reg");
+  document.querySelectorAll(".alert").forEach(function(a){a.className="alert"});
+  var f=forms[name].querySelector("input");if(f)f.focus();
+}
+$("t-login").onclick=function(){show("login")};
+$("t-reg").onclick=function(){show("reg")};
+$("forgot").onclick=function(){show("forgot")};
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+document.querySelectorAll(".eye").forEach(function(b){b.onclick=function(){
+  var i=$(b.dataset.for),t=i.type==="password";i.type=t?"text":"password";
+  b.textContent=t?"Скрыть":"Показать";b.setAttribute("aria-label",t?"Скрыть пароль":"Показать пароль")}});
+
+/* validation */
+var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function set(id,msg){var i=$(id),m=$("m-"+id);
+  if(m)m.textContent=msg||"";
+  if(i.type!=="checkbox"){i.setAttribute("aria-invalid",msg?"true":"false");i.classList.toggle("valid",!msg&&i.value.length>0)}
+  return !msg}
+var rules={
+ "l-email":function(v){return !v?"Введите почту":!EMAIL.test(v)?"Проверьте формат: name@example.com":""},
+ "l-pass":function(v){return v?"":"Введите пароль"},
+ "r-name":function(v){return v.trim().length<2?"Введите имя, минимум 2 буквы":""},
+ "r-email":function(v){return !v?"Введите почту":!EMAIL.test(v)?"Проверьте формат: name@example.com":""},
+ "r-pass":function(v){return v.length<8?"Минимум 8 символов":!/\d/.test(v)?"Добавьте хотя бы одну цифру":!/[A-ZА-ЯЁ]/.test(v)?"Добавьте заглавную букву":""},
+ "r-pass2":function(v){return v!==$("r-pass").value?"Пароли не совпадают":""},
+ "p-email":function(v){return !v?"Введите почту":!EMAIL.test(v)?"Проверьте формат: name@example.com":""}
+};
+Object.keys(rules).forEach(function(id){
+  var i=$(id);
+  i.addEventListener("blur",function(){if(i.value)set(id,rules[id](i.value))});
+  i.addEventListener("input",function(){
+    if(i.getAttribute("aria-invalid")==="true"||id==="r-pass2")set(id,rules[id](i.value));
+    if(id==="r-pass"){strength(i.value);if($("r-pass2").value)set("r-pass2",rules["r-pass2"]($("r-pass2").value))}
+  });
+});
+function strength(v){
+  var s=0;if(v.length>=8)s++;if(/\d/.test(v)&&/[A-Za-zА-Яа-я]/.test(v))s++;if(/[A-ZА-ЯЁ]/.test(v)&&/[a-zа-яё]/.test(v))s++;if(v.length>=12||/[^\w\s]/.test(v))s++;
+  $("meter").dataset.s=v?s:0}
+function checkAll(ids){var first=null,ok=true;ids.forEach(function(id){var r=set(id,rules[id]($(id).value));if(!r){ok=false;if(!first)first=$(id)}});if(first)first.focus();return ok}
+function alertBox(id,type,text){var a=$(id);a.className="alert show "+type;a.textContent=text}
+async function busy(form,fn){
+  var b=form.querySelector(".btn"),t=b.querySelector("span"),old=t.textContent;
+  b.disabled=true;t.textContent="Подождите…";var s=document.createElement("i");s.className="spin";b.prepend(s);
+  try{await fn()}finally{b.disabled=false;s.remove();t.textContent=old}
+}
+
+/* submit */
+forms.login.addEventListener("submit",function(e){e.preventDefault();
+  if(!checkAll(["l-email","l-pass"]))return;
+  busy(forms.login,async function(){
+    await wait(600);
+    var email=$("l-email").value.trim().toLowerCase(),u=users()[email];
+    if(!u||u.hash!==await hash($("l-pass").value)){alertBox("a-login","bad","Неверная почта или пароль. Проверьте данные или восстановите пароль.");return}
+    enter(u,$("remember").checked)});
+});
+forms.reg.addEventListener("submit",function(e){e.preventDefault();
+  var ok=checkAll(["r-name","r-email","r-pass","r-pass2"]);
+  if(!$("r-terms").checked){$("m-r-terms").textContent="Подтвердите согласие, чтобы продолжить";ok=false}else $("m-r-terms").textContent="";
+  if(!ok)return;
+  busy(forms.reg,async function(){
+    await wait(700);
+    var email=$("r-email").value.trim().toLowerCase(),all=users();
+    if(all[email]){alertBox("a-reg","bad","Аккаунт с такой почтой уже есть. Войдите или восстановите пароль.");return}
+    var u={name:$("r-name").value.trim(),email:email,hash:await hash($("r-pass").value)};
+    all[email]=u;setUsers(all);enter(u,true)});
+});
+forms.forgot.addEventListener("submit",function(e){e.preventDefault();
+  if(!checkAll(["p-email"]))return;
+  busy(forms.forgot,async function(){await wait(700);
+    alertBox("a-forgot","good","Если аккаунт с этой почтой существует, мы отправили на неё ссылку для сброса пароля.")});
+});
+
+/* session */
+function enter(u,persist){
+  mem.session=u.email;if(persist)save(SES,u.email);
+  $("hello").textContent="Добро пожаловать, "+u.name;
+  $("auth").classList.add("hidden");$("account").classList.remove("hidden");$("logout").focus();
+}
+$("logout").onclick=function(){
+  mem.session=null;try{localStorage.removeItem(SES)}catch(e){}
+  $("account").classList.add("hidden");$("auth").classList.remove("hidden");
+  forms.login.reset();$("l-email").classList.remove("valid");show("login")};
+var s=load(SES);if(s&&users()[s])enter(users()[s],true);
+
+/* theme */
+var root=document.documentElement;
+$("theme").onclick=function(){
+  var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  root.dataset.theme=dark?"light":"dark"};
+})();
+</script>
+</body>
+</html>
